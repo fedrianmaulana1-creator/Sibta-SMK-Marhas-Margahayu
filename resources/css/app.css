@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Naikkan ukuran dasar font root agar seluruh skala teks ikut membesar proporsional */
+    html {
+        font-size: 17px;
+    }
+}
+
+@layer utilities {
+    /* Perlebar semua container max-w-* di dalam main agar full layar di semua halaman (Admin, Guru, Siswa) */
+    main [class*="max-w-"] {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Perbesar teks yang terlalu kecil (10px-12px) di konten utama maupun header navbar */
+    main .text-\[10px\],
+    header .text-\[10px\] {
+        font-size: 0.78rem !important;
+        line-height: 1.15rem !important;
+    }
+
+    main .text-\[11px\],
+    header .text-\[11px\] {
+        font-size: 0.85rem !important;
+        line-height: 1.25rem !important;
+    }
+
+    main .text-xs,
+    header .text-xs {
+        font-size: 0.92rem !important;
+        line-height: 1.35rem !important;
+    }
+
+    main .text-sm,
+    header .text-sm {
+        font-size: 1rem !important;
+    }
+
+    /* Matikan animasi masuk dan pergeseran layout saat pindah halaman/tab */
+    main,
+    main > div,
+    main [class*="animate-"] {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
