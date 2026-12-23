@@ -16,7 +16,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 **Tujuan pengembangan SIBTA:**
 1. Menyediakan platform terpusat bagi Administrator, Guru Pembimbing, dan Siswa.
 2. Menerapkan mekanisme pemesanan (*booking*) jadwal bimbingan berbasis kuota dengan penguncian transaksi (`lockForUpdate()`) untuk mencegah *overbooking*.
-3. Mempermudah pencetakan dokumen administrasi berupa Kartu Kendali Bimbingan dalam format PDF.
+3. Mempermudah pencetakan dokumen administrasi berupa Kartu Kendali Bimbingan siap cetak / simpan sebagai PDF melalui peramban.
 
 ---
 
@@ -28,7 +28,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 4. **Guru Pembimbing** membuka slot jadwal bimbingan dengan kuota tertentu.
 5. **Siswa** memesan (*booking*) slot jadwal yang tersedia (maksimal satu *booking* aktif dalam satu waktu).
 6. **Guru Pembimbing** menyetujui atau menolak *booking*, mencatat log revisi/hasil konsultasi, dan menetapkan status **Siap Sidang** jika seluruh bimbingan telah selesai.
-7. **Siswa** dapat mencetak **Kartu Kendali Bimbingan (PDF)** yang merangkum seluruh riwayat bimbingan.
+7. **Siswa** dapat mencetak **Kartu Kendali Bimbingan** (tersedia opsi simpan sebagai PDF via browser) yang merangkum seluruh riwayat bimbingan.
 
 ---
 
@@ -54,7 +54,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 - ***Booking* Jadwal Bimbingan:** Pemilihan slot jadwal sesuai sisa kuota guru pembimbing.
 - **Pembatalan Mandiri:** Membatalkan *booking* yang masih berstatus *Menunggu*.
 - **Riwayat & Log Bimbingan:** Melihat catatan revisi dari guru pembimbing secara terurut.
-- **Cetak Kartu Kendali (PDF):** Ekspor Kartu Kendali Bimbingan dalam format PDF siap cetak.
+- **Cetak Kartu Kendali:** Pratinjau dan cetak Kartu Kendali Bimbingan siap cetak / simpan sebagai PDF melalui fitur cetak browser (`window.print()`).
 
 ---
 
@@ -75,7 +75,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 | **Frontend** | Blade Template, Tailwind CSS, Alpine.js |
 | **Database** | MySQL |
 | **Autentikasi** | Laravel Session Auth & Laravel Socialite (Google OAuth) |
-| **Ekspor PDF** | Dompdf (`barryvdh/laravel-dompdf`) |
+| **Cetak Laporan** | Browser Print (`window.print()`) & CSS Print Media |
 | **Build Tool** | Vite, Node.js / NPM |
 
 ---
@@ -87,7 +87,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 - `bimbingan_schedules` — Data slot jadwal bimbingan yang dibuka oleh guru pembimbing beserta kapasitas kuota.
 - `bimbingan_bookings` — Data transaksi pemesanan jadwal bimbingan oleh siswa dan status persetujuan.
 - `bimbingan_logs` — Riwayat catatan konsultasi dan arahan revisi pada setiap sesi bimbingan.
-- `pengumumans` — Data pengumuman sekolah beserta path lampiran dokumen PDF.
+- `pengumumen` — Data pengumuman sekolah beserta path lampiran dokumen PDF.
 
 ---
 
@@ -103,7 +103,7 @@ Sebelumnya, proses bimbingan Tugas Akhir di lingkungan sekolah dilakukan secara 
 
 ```bash
 # 1. Clone repositori & install dependensi
-git clone [https://github.com/USERNAME/Sibta-SMK-Marhas-Margahayu.git](https://github.com/USERNAME/Sibta-SMK-Marhas-Margahayu.git)
+git clone [https://github.com/fedrianmaulana1-creator/Sibta-SMK-Marhas-Margahayu.git](https://github.com/fedrianmaulana1-creator/Sibta-SMK-Marhas-Margahayu.git)
 cd Sibta-SMK-Marhas-Margahayu
 composer install
 npm install
@@ -131,8 +131,8 @@ Akses aplikasi melalui browser di `http://localhost:8000`.
 ## Pengujian Sistem
 
 Sistem ini telah diuji menggunakan dua metode:
-- **Black-Box Testing (*Equivalence Partitioning*):** 16 kasus uji pada 5 modul utama (tingkat keberhasilan 100%).
-- **White-Box Testing (*Basis Path Testing*):** 16 jalur independen berbasis *Cyclomatic Complexity* pada *controller* utama dan *callback* OAuth (tingkat keberhasilan 100%).
+- **Black-Box Testing (*Equivalence Partitioning*):** 16 kasus uji pada 5 modul utama (tingkat keberhasilan **100%**).
+- **White-Box Testing (*Basis Path Testing*):** 24 jalur independen berbasis *Cyclomatic Complexity* ($V(G) = 25$) pada *controller* utama dan *callback* OAuth (tingkat keberhasilan **100%**).
 
 ---
 
